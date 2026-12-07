@@ -498,3 +498,68 @@ I'm so happy she's finally done
   <sub><i>The finished S'mores Pad</i></sub>
 </p>
 
+# December 6: Starting the case (2h)
+It's been a while. I'm watching [this tutorial](https://www.youtube.com/watch?v=7ax-VmkeHrE&t=119s) to start designing the case
+
+I'll export the PCB as a STEP file
+
+Oh you're not supposed to select all the vertices for fillets
+
+Using [this guide](https://www.youtube.com/watch?v=E0NVC8xhf3I) for the snap fit. Plan is, users put the pcb in the bottom enclosure, then snap on the top.
+
+I'm designing the top right now, some notes: I wasn't sure how to position the board with the switches on it while soldering so my switches are a bit uneven, that's why I'm adding extra tolerance/space around the keycaps.
+
+Also, the OLED STEP file does not match my macropad's that well, so there'll be some flexibility there as well.
+
+I'm not going to lie, this whole design took all 3 of my brain cells firing.
+
+I'll make the case height 1mm
+
+# December 7: Continuing case (30m)
+<p align="center">
+  <img src="images/v1-case.png" alt="finished" width="50%"><br>
+  <sub><i>Here's one version of the case, I'll modify it to make it more interesting.</i></sub>
+</p>
+
+The main issue right now is when I joined the area covering the OLED to the top, it joined the body within the OLED's specific STEP file. Also I want a better transition between the chocolate/graham cracker area.
+
+I modified the OLED placement cuz it was sticking up too much. I'm giving 18.407 mm in padding around the keycaps, and some extra space around the OLED for the bottom part of the case.
+
+I want a slight fillet around the switches, too much will make the gap too small, .2 looks fine.
+
+I really want to print this, so there's two issues I'll address in the next iteration:
+- Adding fillets in the case/chocolate part creates gaps. In v1, I won't add any fillets to these vertices
+- Board itself feels asymmetrical, with OLED opening on the right and switches leaning left. Padding certain areas could fix this.
+
+Now I need to incorporate the snap-fit mechanism for the top and bottom enclosures. Actually, I'll try a friction-fit first. I'll just extend the bottom face of the top by 2 mm and review with section analysis.
+
+<p align="center">
+  <img src="images/v2-case-fit.png" alt="finished" width="50%"><br>
+</p>
+
+Added some color et voila.
+
+<p align="center">
+  <img src="images/v2-with-color.png" alt="finished" width="50%"><br>
+</p>
+
+Claude noted some issues:
++ the two parts of the top are barely joined together by the corners, I should overlap them by 1mm in both directions
++ instead of cutting out spaces for the keys, just leave a big square (strips between them are too fragile)
++ USB port needs to be bigger, it recommended 13 x 7mm
++ not enough clearances, recommended about .2 mm per side
++ no bottom support of PCB, so key presses would move the board around, recommended adding corner posts/ledge, also increase the bottom floor to >= 1.5mm
+
+Ohh to fix the fillet problem from earlier I need more overlap between the two parts of the top casing.
+
+Here's the modified case:
+<p align="center">
+  <img src="images/case-v3.png" alt="finished" width="50%"><br>
+</p>
+
+I incorporated the following changes:
++ giant square opening instead of any slits between the keys
++ Added .5 mm extrusions on left and right sides of the cover to secure the PCB
++ Added a friction fit for the top case into the bottom enclosure
++ Added extrusions to fit the PCB in the bottom enclosure
++ Widened USB port and extruded its path
