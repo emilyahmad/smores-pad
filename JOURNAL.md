@@ -508,9 +508,9 @@ I'm not going to lie, this whole design took all 3 of my brain cells firing.
 
 I'll make the case height 1mm
 
-# December 7: Continuing case (30m)
+# December 7: Continuing case (1h 30m)
 <p align="center">
-  <img src="images/v1-case.png" alt="finished" width="50%"><br>
+  <img src="https://raw.githubusercontent.com/emilyahmad/smores-pad/main/images/v1-case.png" alt="finished" width="50%"><br>
   <sub><i>Here's one version of the case, I'll modify it to make it more interesting.</i></sub>
 </p>
 
@@ -527,13 +527,13 @@ I really want to print this, so there's two issues I'll address in the next iter
 Now I need to incorporate the snap-fit mechanism for the top and bottom enclosures. Actually, I'll try a friction-fit first. I'll just extend the bottom face of the top by 2 mm and review with section analysis.
 
 <p align="center">
-  <img src="images/v2-case-fit.png" alt="finished" width="50%"><br>
+  <img src="https://raw.githubusercontent.com/emilyahmad/smores-pad/main/images/v2-case-fit.png" alt="finished" width="50%"><br>
 </p>
 
 Added some color et voila.
 
 <p align="center">
-  <img src="images/v2-with-color.png" alt="finished" width="50%"><br>
+  <img src="https://raw.githubusercontent.com/emilyahmad/smores-pad/main/images/v2-with-color.png" alt="finished" width="50%"><br>
 </p>
 
 Claude noted some issues:
@@ -547,7 +547,7 @@ Ohh to fix the fillet problem from earlier I need more overlap between the two p
 
 Here's the modified case:
 <p align="center">
-  <img src="images/case-v3.png" alt="finished" width="50%"><br>
+  <img src="https://raw.githubusercontent.com/emilyahmad/smores-pad/main/images/case-v3.png" alt="finished" width="50%"><br>
 </p>
 
 I incorporated the following changes:
@@ -556,3 +556,21 @@ I incorporated the following changes:
 + Added a friction fit for the top case into the bottom enclosure
 + Added extrusions to fit the PCB in the bottom enclosure
 + Widened USB port and extruded its path
+
+There's still some issues, v4 time.
+
+1.5 mm no left and right sides of case and .5 at the top.
+
+The top will snap in 2 mm to the bottom
+
+Around .25 mm clearance around the snapping area
+
+# December 12: Printed case
+
+Yay! Printed the case a few days ago at my local makerspace. Came out super nice!
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/emilyahmad/smores-pad/main/images/printed-case.jpeg" alt="finished" width="50%"><br>
+</p>
+
+I should've made the hole around the USB-C connector a bit bigger, I had to really jam the chord in. Also going to keep an eye out for a way to color the case a chocolate-y brown and graham cracker-esque beige. I recently updated the firmware for just Mac desktop navigation, but I'll periodically change it to suit my needs. Excited to focus on the next project :)

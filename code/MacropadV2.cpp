@@ -2,6 +2,7 @@
 #include <Adafruit_GFX.h>
 #include <Adafruit_SSD1306.h>
 #include <BleKeyboard.h>
+#include <BLESecurity.h>
 
 #define OLED_ADDRESS 0x3C
 Adafruit_SSD1306 display(128, 32, &Wire, -1);
@@ -104,8 +105,8 @@ void showMessage(const char* text, int size, int style) {
 }
 
 // ---------- Actions (Mac) ----------
-// Send a chord one key report at a time, with small gaps, so macOS sees each
-// modifier go down before the main key. Firing them back-to-back can get dropped.
+// Press keys one at a time, with small gaps, so macOS sees each modifier go
+// down before the main key. Firing them back-to-back can get dropped.
 void send(std::initializer_list<uint8_t> keysToPress) {
   for (uint8_t k : keysToPress) { bleKeyboard.press(k); delay(15); }
   delay(50);
@@ -113,23 +114,23 @@ void send(std::initializer_list<uint8_t> keysToPress) {
   delay(15);
 }
 
-void doPrev() {    // SW1: Ctrl + Shift + Tab  (Chrome: previous tab)
-  send({KEY_LEFT_CTRL, KEY_LEFT_SHIFT, KEY_TAB});
-  showMessage("\x1b Prev", 2, 0);
+void doPrev() {    // SW1: Ctrl + Left
+  send({KEY_LEFT_CTRL, KEY_LEFT_ARROW});
+  showMessage("\x1b Prev desktop", 1, 0);
 }
-void doAddress() { // SW2: Cmd + L  (Chrome: focus address bar)
-  send({KEY_LEFT_GUI, 'l'});
-  showMessage("Address bar!", 1, 2);
+void doAddress() { // SW2: Ctrl + Down
+  send({KEY_LEFT_CTRL, KEY_DOWN_ARROW});
+  showMessage("App windows", 1, 2);
 }
-void doNext() {    // SW3: Ctrl + Tab  (Chrome: next tab)
-  send({KEY_LEFT_CTRL, KEY_TAB});
-  showMessage("Next \x1a", 2, 1);
+void doNext() {    // SW3: Ctrl + Right
+  send({KEY_LEFT_CTRL, KEY_RIGHT_ARROW});
+  showMessage("Next desktop \x1a", 1, 1);
 }
-void doTerminal() { // SW4: Spotlight -> "Terminal" -> Enter (no custom macOS shortcut needed)
+void doTerminal() { // SW4: Spotlight -> "Terminal" -> Enter (works without a folder selected)
   send({KEY_LEFT_GUI, ' '});
-  delay(300);                       // let Spotlight open
+  delay(600);                       // let Spotlight open
   bleKeyboard.print("Terminal");
-  delay(300);                       // let Spotlight find it
+  delay(600);                       // let Spotlight find it
   bleKeyboard.write(KEY_RETURN);
   showMessage("Terminal opened!", 1, 3);
 }
@@ -155,6 +156,10 @@ void setup() {
     while (true) delay(1000);
   }
   bleKeyboard.begin();
+  // The library asks for passcode-protected (MITM) pairing, which this pad can't do:
+  // macOS connects but never loads it as a keyboard. Ask for plain bonding instead.
+  BLESecurity security;
+  security.setAuthenticationMode(ESP_LE_AUTH_BOND);
   Serial.println("Macropad started. Type 't' + Enter here to send a test keystroke.");
   render();
 }
